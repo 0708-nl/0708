@@ -1295,35 +1295,103 @@ main,
   background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(196, 255, 69, 0.045));
 }
 
-/* A small Christmas accent, enabled automatically from December 1–26. */
-.christmas-season {
-  --bg: #080f0c;
-  --bg-elevated: #0d1812;
-  --surface: #111d16;
-  --surface-hover: #19271e;
-  --accent: #c94349;
-  --accent-hot: #e15c60;
-  --acid: #d7c18a;
-  --border: rgba(215, 193, 138, 0.14);
-  --border-strong: rgba(215, 193, 138, 0.24);
+/* Seasonal details keep the original 0708 palette intact. */
+html.christmas-season .particle-lane {
+  width: 100%;
+  opacity: 1;
 }
 
-html.christmas-season body {
-  background:
-    radial-gradient(ellipse at 8% 0%, rgba(35, 91, 57, 0.2), transparent 34rem),
-    radial-gradient(ellipse at 92% 18%, rgba(190, 51, 59, 0.1), transparent 30rem),
-    var(--bg);
+html.christmas-season .particle-lane--right {
+  left: 0;
+  right: auto;
+  transform: translateX(6vw);
 }
 
-html.christmas-season body::after {
-  content: '❄';
-  position: fixed;
-  right: 1.15rem;
-  bottom: 1rem;
-  z-index: 20;
-  color: var(--acid);
-  font-size: 1.25rem;
+html.christmas-season .particle-lane--right span {
+  left: calc(var(--flake-x) + 45%);
+}
+
+html.christmas-season .particle-lane span {
+  top: -10vh;
+  left: var(--flake-x);
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #f4f1ea;
+  font-size: var(--flake-size);
   line-height: 1;
-  opacity: 0.32;
+  opacity: 0;
+  transform: none;
+  animation: christmas-snowfall var(--flake-time) linear var(--flake-delay) infinite;
+}
+
+html.christmas-season .particle-lane span::before {
+  content: '❄';
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: 0 0 10px rgba(255, 61, 46, 0.5);
+  filter: none;
+  opacity: 0.78;
+  transform: none;
+  animation: none;
+}
+
+html.christmas-season .particle-lane span::after {
+  display: none;
+}
+
+html.christmas-season .particle-lane span:nth-child(1) { --flake-x: 4%; --flake-size: 13px; --flake-time: 15s; --flake-delay: -10s; }
+html.christmas-season .particle-lane span:nth-child(2) { --flake-x: 15%; --flake-size: 18px; --flake-time: 19s; --flake-delay: -3s; }
+html.christmas-season .particle-lane span:nth-child(3) { --flake-x: 26%; --flake-size: 11px; --flake-time: 14s; --flake-delay: -7s; }
+html.christmas-season .particle-lane span:nth-child(4) { --flake-x: 37%; --flake-size: 16px; --flake-time: 20s; --flake-delay: -15s; }
+html.christmas-season .particle-lane span:nth-child(5) { --flake-x: 48%; --flake-size: 12px; --flake-time: 16s; --flake-delay: -5s; }
+html.christmas-season .particle-lane span:nth-child(6) { --flake-x: 59%; --flake-size: 19px; --flake-time: 22s; --flake-delay: -18s; }
+html.christmas-season .particle-lane span:nth-child(7) { --flake-x: 70%; --flake-size: 12px; --flake-time: 17s; --flake-delay: -11s; }
+html.christmas-season .particle-lane span:nth-child(8) { --flake-x: 81%; --flake-size: 15px; --flake-time: 21s; --flake-delay: -2s; }
+html.christmas-season .particle-lane span:nth-child(9) { --flake-x: 92%; --flake-size: 10px; --flake-time: 14s; --flake-delay: -9s; }
+
+@keyframes christmas-snowfall {
+  0% { opacity: 0; transform: translate3d(0, -4vh, 0) rotate(0deg); }
+  12% { opacity: 0.72; }
+  50% { transform: translate3d(16px, 52vh, 0) rotate(180deg); }
+  88% { opacity: 0.68; }
+  100% { opacity: 0; transform: translate3d(-12px, 112vh, 0) rotate(360deg); }
+}
+
+html.christmas-season .site-header::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 17%;
+  width: 66%;
+  height: 12px;
   pointer-events: none;
+  background:
+    radial-gradient(circle, #f04b32 0 3px, transparent 4px) 0 5px / 34px 10px repeat-x,
+    radial-gradient(circle, #c4ff45 0 3px, transparent 4px) 17px 5px / 34px 10px repeat-x;
+  filter: drop-shadow(0 0 4px rgba(244, 241, 234, 0.45));
+  opacity: 0.88;
+}
+
+html.christmas-season .home-page .hero .btn-primary {
+  animation: christmas-glow 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes christmas-glow {
+  from { box-shadow: 0 10px 26px rgba(255, 61, 46, 0.2); }
+  to { box-shadow: 0 12px 34px rgba(255, 61, 46, 0.42), 0 0 16px rgba(196, 255, 69, 0.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.christmas-season .particle-field { display: block; }
+  html.christmas-season .particle-lane span,
+  html.christmas-season .home-page .hero .btn-primary { animation: none; }
+  html.christmas-season .particle-lane span { opacity: 0.28; }
 }
