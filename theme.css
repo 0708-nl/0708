@@ -1294,3 +1294,36 @@ main,
 .pill {
   background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(196, 255, 69, 0.045));
 }
+
+/* A small Christmas accent, enabled automatically from December 1–26. */
+.christmas-season {
+  --bg: #080f0c;
+  --bg-elevated: #0d1812;
+  --surface: #111d16;
+  --surface-hover: #19271e;
+  --accent: #c94349;
+  --accent-hot: #e15c60;
+  --acid: #d7c18a;
+  --border: rgba(215, 193, 138, 0.14);
+  --border-strong: rgba(215, 193, 138, 0.24);
+}
+
+html.christmas-season body {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(35, 91, 57, 0.2), transparent 34rem),
+    radial-gradient(ellipse at 92% 18%, rgba(190, 51, 59, 0.1), transparent 30rem),
+    var(--bg);
+}
+
+html.christmas-season body::after {
+  content: '❄';
+  position: fixed;
+  right: 1.15rem;
+  bottom: 1rem;
+  z-index: 20;
+  color: var(--acid);
+  font-size: 1.25rem;
+  line-height: 1;
+  opacity: 0.32;
+  pointer-events: none;
+}

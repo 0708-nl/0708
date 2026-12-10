@@ -1,4 +1,9 @@
 (() => {
+  const now = new Date();
+  if (now.getMonth() === 11 && now.getDate() <= 26) {
+    document.documentElement.classList.add('christmas-season');
+  }
+
   const header = document.querySelector('.site-header');
   const navToggle = document.querySelector('.nav-toggle');
   const siteNav = document.querySelector('.site-nav');
