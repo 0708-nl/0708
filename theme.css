@@ -1297,18 +1297,16 @@ main,
 
 /* Seasonal details keep the original 0708 palette intact. */
 html.christmas-season .particle-lane {
-  width: 100%;
-  opacity: 1;
+  width: min(20vw, max(0.75rem, calc((100vw - 1240px) / 2)));
+  opacity: 0.9;
 }
 
 html.christmas-season .particle-lane--right {
-  left: 0;
-  right: auto;
-  transform: translateX(6vw);
+  right: 0;
 }
 
 html.christmas-season .particle-lane--right span {
-  left: calc(var(--flake-x) + 45%);
+  left: var(--flake-x);
 }
 
 html.christmas-season .particle-lane span {
@@ -1395,6 +1393,12 @@ html.christmas-season .home-page .hero .btn-primary {
   html.christmas-season .home-page .hero .btn-primary,
   html.christmas-season .christmas-ornaments span { animation: none; }
   html.christmas-season .particle-lane span { opacity: 0.28; }
+}
+
+@media (max-width: 640px) {
+  html.christmas-season .particle-lane span {
+    font-size: min(var(--flake-size), 10px);
+  }
 }
 
 .christmas-ornaments {
