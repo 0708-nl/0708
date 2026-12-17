@@ -994,6 +994,7 @@ main,
   top: 0;
   bottom: 0;
   width: min(20vw, max(0.5rem, calc((100vw - 1240px) / 2)));
+  contain: paint;
   overflow: hidden;
   opacity: 0.82;
 }
@@ -1043,7 +1044,7 @@ main,
     linear-gradient(90deg, transparent 43%, rgba(255, 255, 255, 0.95) 50%, transparent 57%),
     linear-gradient(0deg, transparent 43%, rgba(255, 239, 243, 0.9) 50%, transparent 57%),
     radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(255, 91, 73, 0.55) 32%, transparent 72%);
-  filter: drop-shadow(0 0 4px rgba(255, 239, 243, 0.8)) drop-shadow(0 0 9px rgba(255, 91, 73, 0.65));
+  box-shadow: 0 0 8px rgba(255, 239, 243, 0.44);
   opacity: 0;
   transform: translate(50%, -50%) rotate(-38deg) scale(0.25);
   animation: particle-glint 1.7s ease-in-out infinite;

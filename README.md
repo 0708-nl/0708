@@ -28,7 +28,7 @@ If Spotify or its credentials are temporarily unavailable, both server implement
 ## Content updates
 
 - Main page content: `index.html`
-- Bio page: `bio/index.html`
+- About page: `about/index.html`
 - Colors and layout: `styles.css`
 - Secondary-page layout: `theme.css`
 - Navigation and Spotify-card behavior: `script.js`
