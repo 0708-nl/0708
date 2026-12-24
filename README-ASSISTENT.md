@@ -26,4 +26,4 @@ It intentionally does not invent upcoming shows, ticket links, prices, booking a
 4. Ask about the artist, genres, music links and current releases.
 5. Check that unknown event questions are referred to contact@0708.nl rather than guessed.
 
-The chat does not save conversations in local storage or a database. Messages are sent to the OpenAI API to generate responses. Before enabling the assistant on the production domain, update the site's privacy policy to explain this processing and link to the applicable provider privacy information.
+The chat does not save conversations in local storage or a database. Messages are sent to the OpenAI API to generate responses. The site's privacy policy includes an AI assistant disclosure. Review it before production launch to ensure it matches the final deployment and provider settings.
