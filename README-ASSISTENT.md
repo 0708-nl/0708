@@ -8,6 +8,7 @@ Add these in **Vercel → Project → Settings → Environment Variables**:
 
 - `OPENAI_API_KEY` — required; create an API key in the OpenAI platform.
 - `OPENAI_MODEL` — optional; defaults to `gpt-4.1-mini`.
+- `ASSISTANT_ALLOWED_ORIGINS` — optional comma-separated exact origins. The defaults allow the production domain and localhost. Add your exact Vercel Preview origin here when testing a preview deployment.
 
 Set the variables for Preview first. Redeploy the preview after adding them. Do not put the API key in browser JavaScript or commit it to GitHub.
 
