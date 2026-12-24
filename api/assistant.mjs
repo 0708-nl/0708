@@ -50,16 +50,11 @@ function getClientKey(req) {
 function isAllowedOrigin(req) {
   const origin = req.headers.origin;
   if (!origin) return true;
-  try {
-    const hostname = new URL(origin).hostname;
-    return hostname === '0708.nl'
-      || hostname === 'www.0708.nl'
-      || hostname === 'localhost'
-      || hostname === '127.0.0.1'
-      || hostname.endsWith('.vercel.app');
-  } catch {
-    return false;
-  }
+  const allowedOrigins = String(
+    process.env.ASSISTANT_ALLOWED_ORIGINS
+      || 'https://0708.nl,https://www.0708.nl,http://localhost:3000,http://127.0.0.1:3000'
+  ).split(',').map((item) => item.trim()).filter(Boolean);
+  return allowedOrigins.includes(origin);
 }
 
 function allowRequest(req) {
