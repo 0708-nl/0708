@@ -280,4 +280,10 @@
   assistantLoader.defer = true;
   document.head.append(assistantLoader);
 
+
+  // Load the site-wide 0708 assistent without coupling it to page-specific code.
+  const assistantLoader = document.createElement('script');
+  assistantLoader.src = '/assistant.js?v=1';
+  assistantLoader.defer = true;
+  document.head.append(assistantLoader);
 })();
