@@ -2,7 +2,7 @@
   const updateSeason = () => {
     const now = new Date();
     const isChristmas = now.getMonth() === 11;
-    const isNewYear = now.getMonth() === 0 && now.getDate() <= 6;
+    const isNewYear = now.getMonth() === 0;
     document.documentElement.classList.toggle('christmas-season', isChristmas);
     document.documentElement.classList.toggle('new-year-season', isNewYear);
     const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
