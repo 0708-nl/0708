@@ -1298,7 +1298,7 @@ main,
 
 /* Seasonal details keep the original 0708 palette intact. */
 html.christmas-season .particle-lane {
-  width: min(20vw, max(0.75rem, calc((100vw - 1240px) / 2)));
+  width: clamp(2rem, calc((100vw - 1180px) / 2), 10rem);
   opacity: 0.9;
 }
 
@@ -1419,8 +1419,8 @@ html.christmas-season .christmas-ornaments {
 
 html.christmas-season .christmas-ornaments span {
   position: relative;
-  width: 10px;
-  height: 12px;
+  width: 16px;
+  height: 19px;
   margin-top: var(--ornament-drop);
   border: 1px solid rgba(244, 241, 234, 0.62);
   border-radius: 50%;
@@ -1468,4 +1468,57 @@ html.christmas-season .christmas-ornaments span:nth-child(4) {
 @keyframes christmas-bauble-sway {
   from { transform: rotate(-7deg); }
   to { transform: rotate(7deg); }
+}
+
+.fireworks-field {
+  display: none;
+}
+
+html.new-year-season .fireworks-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.firework-burst {
+  position: absolute;
+  width: clamp(45px, 7vw, 110px);
+  height: auto;
+  color: var(--accent);
+  opacity: 0;
+  overflow: visible;
+  animation: firework-bloom 5s ease-out infinite both;
+}
+
+.firework-burst line {
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.firework-burst:nth-child(1) { left: 1%; top: 14%; animation-delay: -1s; }
+.firework-burst:nth-child(2) { left: 3%; top: 48%; color: var(--acid); animation-delay: -3.4s; animation-duration: 6s; }
+.firework-burst:nth-child(3) { left: 2%; top: 78%; color: var(--text); animation-delay: -5s; animation-duration: 7s; }
+.firework-burst:nth-child(4) { right: 1%; top: 19%; color: var(--acid); animation-delay: -2s; animation-duration: 6s; }
+.firework-burst:nth-child(5) { right: 3%; top: 51%; animation-delay: -4s; animation-duration: 7s; }
+.firework-burst:nth-child(6) { right: 2%; top: 81%; color: var(--text); animation-delay: -0.5s; }
+
+@keyframes firework-bloom {
+  0%, 62% { opacity: 0; transform: scale(0.15); }
+  70% { opacity: 0.9; transform: scale(0.65); }
+  82% { opacity: 0.65; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.15); }
+}
+
+@media (max-width: 640px) {
+  .firework-burst { width: 30px; }
+  .firework-burst:nth-child(2),
+  .firework-burst:nth-child(5) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.new-year-season .fireworks-field { display: none; }
 }
