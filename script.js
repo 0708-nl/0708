@@ -1,14 +1,32 @@
 (() => {
+  const dutchDate = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Amsterdam',
+    year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+  let seasonTimer;
   const updateSeason = () => {
     const now = new Date();
-    const isChristmas = now.getMonth() === 11;
-    const isNewYear = now.getMonth() === 0;
+    const parts = Object.fromEntries(dutchDate.formatToParts(now).map(part => [part.type, part.value]));
+    const isChristmas = parts.month === '12';
+    const isNewYear = parts.month === '01';
     document.documentElement.classList.toggle('christmas-season', isChristmas);
     document.documentElement.classList.toggle('new-year-season', isNewYear);
-    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-    window.setTimeout(updateSeason, midnight.getTime() - now.getTime() + 100);
+    // Find the next Dutch midnight, including days with a daylight saving change.
+    const today = dutchDate.format(now);
+    let low = now.getTime();
+    let high = low + 36 * 60 * 60 * 1000;
+    while (high - low > 1) {
+      const middle = Math.floor((low + high) / 2);
+      if (dutchDate.format(middle) === today) low = middle;
+      else high = middle;
+    }
+    window.clearTimeout(seasonTimer);
+    seasonTimer = window.setTimeout(updateSeason, high - now.getTime() + 100);
   };
   updateSeason();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) updateSeason();
+  });
 
   if (document.body.classList.contains('home-page')) {
     const field = document.createElement('div');
