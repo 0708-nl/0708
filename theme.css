@@ -1522,3 +1522,32 @@ html.new-year-season .fireworks-field {
 @media (prefers-reduced-motion: reduce) {
   html.new-year-season .fireworks-field { display: none; }
 }
+
+.fireworks-field canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.new-year-greeting {
+  display: none;
+}
+
+html.new-year-season .new-year-greeting {
+  display: inline-block;
+  margin-left: auto;
+  color: var(--accent-hot);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.home-page .hero h1 {
+  letter-spacing: -0.055em;
+}
+
+@media (max-width: 640px) {
+  html.new-year-season .new-year-greeting { font-size: 0.6rem; }
+}

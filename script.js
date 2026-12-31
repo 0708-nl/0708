@@ -32,25 +32,16 @@
     const field = document.createElement('div');
     field.className = 'fireworks-field';
     field.setAttribute('aria-hidden', 'true');
-    const svgNS = 'http://www.w3.org/2000/svg';
-    for (let burst = 0; burst < 6; burst += 1) {
-      const svg = document.createElementNS(svgNS, 'svg');
-      svg.setAttribute('viewBox', '0 0 100 100');
-      svg.classList.add('firework-burst');
-      for (let ray = 0; ray < 16; ray += 1) {
-        const angle = ray * Math.PI / 8;
-        const line = document.createElementNS(svgNS, 'line');
-        const radius = ray % 2 ? 35 : 44;
-        line.setAttribute('x1', String(50 + Math.cos(angle) * 13));
-        line.setAttribute('y1', String(50 + Math.sin(angle) * 13));
-        line.setAttribute('x2', String(50 + Math.cos(angle) * radius));
-        line.setAttribute('y2', String(50 + Math.sin(angle) * radius));
-        svg.append(line);
-      }
-      field.append(svg);
-    }
     document.body.append(field);
+    const fireworks = document.createElement('script');
+    fireworks.src = '/fireworks.js?v=1';
+    document.body.append(fireworks);
   }
+
+  const greeting = document.createElement('span');
+  greeting.className = 'new-year-greeting';
+  greeting.textContent = 'Happy New Year';
+  document.querySelector('.site-header')?.append(greeting);
 
   const header = document.querySelector('.site-header');
   const navToggle = document.querySelector('.nav-toggle');
