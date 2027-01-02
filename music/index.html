@@ -4,14 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Music — 0708</title>
-    <meta name="description" content="All releases, mixes and music links from 0708 — hard techno and hardcore tracks, releases, and listening links." />
-    <link rel="canonical" href="https://0708.nl/music/" />
+    <meta name="description" content="All hard techno and hardcore releases from 0708, with links to listen on Spotify and Apple Music." />
+    <link rel="canonical" href="https://www.0708.nl/music/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css?v=7" />
-    <link rel="stylesheet" href="/theme.css?v=7" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0a0909" />
+    <meta property="og:title" content="Music — 0708" />
+    <meta property="og:description" content="All releases, mixes and music links from 0708 — hard techno and hardcore tracks, releases, and listening links." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.0708.nl/music/" />
+    <meta property="og:image" content="https://www.0708.nl/og.jpg" />
+    <meta property="og:site_name" content="0708" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://i.scdn.co" />
+    <link rel="stylesheet" href="/styles.css?v=46" />
+    <script src="/script.js?v=46" defer></script>
+    <script type="speculationrules">
+      { "prefetch": [{ "where": { "href_matches": ["/", "/music/", "/about/", "/hard-techno-artist/", "/privacy/"] }, "eagerness": "moderate" }] }
+    </script>
     <script>
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
@@ -19,7 +30,6 @@
   </head>
   <body class="music-page">
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="noise" aria-hidden="true"></div>
 
     <header class="site-header">
       <a class="brand" href="/" aria-label="0708 home">0708</a>
@@ -32,128 +42,277 @@
         <a href="/">Home</a>
         <a href="/music/" aria-current="page">Music</a>
         <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
       </nav>
     </header>
 
     <main class="page-shell" id="main-content">
       <section class="page-card">
-        <div class="section-heading">
-          <h1>All releases</h1>
+        <h1>All releases</h1>
+
+        <p class="about-text">Browse releases and featured appearances. Open any release on Spotify or Apple Music.</p>
+
+        <div class="catalogue-controls" role="search">
+          <div class="catalogue-field">
+            <label class="catalogue-search-label" for="releaseSearch">Find a release</label>
+            <input id="releaseSearch" class="catalogue-search" type="search" placeholder="Search titles or artists" autocomplete="off">
+          </div>
+          <div class="catalogue-field">
+            <label class="catalogue-sort-label" for="releaseSort">Sort</label>
+            <select id="releaseSort" class="catalogue-sort">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="title">Title A–Z</option>
+              <option value="most-streamed">Most streamed</option>
+            </select>
+          </div>
+          <p class="catalogue-count" id="catalogueCount" aria-live="polite"></p>
         </div>
 
-        <p class="about-text">The complete 0708 release catalogue currently available on the site. Select a release to listen on Spotify.</p>
+        <section class="popular-tracks-view" id="popularTracksView" aria-label="Most streamed tracks" hidden>
+          <p class="popular-tracks-note">Spotify doesn’t provide exact stream counts here, so this player shows Spotify’s own Top Tracks order.</p>
+          <iframe
+            id="popularTracksEmbed"
+            title="0708 Top Tracks on Spotify"
+            width="100%"
+            height="500"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          ></iframe>
+          <a class="popular-tracks-link" href="https://open.spotify.com/artist/3ALqcftkgIiEwVx1mdzdKh" target="_blank" rel="noopener noreferrer">Open 0708 on Spotify</a>
+        </section>
 
-        <div class="release-grid">
-          <article class="release-card">
-            <a href="https://open.spotify.com/album/1kb0quTK8lTb16NUc5fwKb?si=qZPL6BbVRnKX8q1YxnAKyg" target="_blank" rel="noopener noreferrer">
-              <img src="https://i.scdn.co/image/ab67616d0000b273b7b7e7fb9ced63052683506c" alt="HARD 3 (DELUXE) artwork" width="320" height="320" loading="lazy" decoding="async">
-              <div class="release-body">
-                <h3>HARD 3 (DELUXE)</h3>
-                <p class="release-meta">BREADY — 16 Oct 2026 — Spotify</p>
+        <div class="release-grid" id="releaseGrid">
+          <!-- releases:start -->
+          <article class="release-card" data-id="1kb0quTK8lTb16NUc5fwKb" data-date="2026-10-16">
+            <img src="https://i.scdn.co/image/ab67616d0000b273b7b7e7fb9ced63052683506c" srcset="https://i.scdn.co/image/ab67616d00001e02b7b7e7fb9ced63052683506c 300w, https://i.scdn.co/image/ab67616d0000b273b7b7e7fb9ced63052683506c 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">HARD 3 (DELUXE)</h3>
+              <p class="release-meta"><span>BREADY, Jhhzwiep, 0708</span> <span>16 Oct 2026, album</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/1kb0quTK8lTb16NUc5fwKb" target="_blank" rel="noopener noreferrer" aria-label="Play HARD 3 (DELUXE) on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/hard-3-deluxe/6821112793" target="_blank" rel="noopener noreferrer" aria-label="Play HARD 3 (DELUXE) on Apple Music">Apple Music</a>
               </div>
-            </a>
+            </div>
           </article>
-
-          <article class="release-card">
-            <a href="https://open.spotify.com/album/6ZUGmYatpKvXLHoSOxsqtS?si=oI_7Rp2QQ8C3bNZFtAqnvA" target="_blank" rel="noopener noreferrer">
-              <img src="https://i.scdn.co/image/ab67616d0000b273902b0fa3528bff85069013fa" alt="HARD 3 artwork" width="320" height="320" loading="lazy" decoding="async">
-              <div class="release-body">
-                <h3>HARD 3</h3>
-                <p class="release-meta">BREADY — 29 Jul 2026 — Spotify</p>
+          <article class="release-card" data-id="5wqqeWaLPiecktCHXaS74f" data-date="2026-09-27">
+            <img src="https://i.scdn.co/image/ab67616d0000b2732fb3b0f0d35eb77f30a4aeb6" srcset="https://i.scdn.co/image/ab67616d00001e022fb3b0f0d35eb77f30a4aeb6 300w, https://i.scdn.co/image/ab67616d0000b2732fb3b0f0d35eb77f30a4aeb6 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">Run With The Rhythm</h3>
+              <p class="release-meta"><span>0708</span> <span>27 Sep 2026, single</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/5wqqeWaLPiecktCHXaS74f" target="_blank" rel="noopener noreferrer" aria-label="Play Run With The Rhythm on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/run-with-the-rhythm-single/6812841092" target="_blank" rel="noopener noreferrer" aria-label="Play Run With The Rhythm on Apple Music">Apple Music</a>
               </div>
-            </a>
+            </div>
           </article>
-
-          <article class="release-card">
-            <a href="https://open.spotify.com/album/4Dw2DVoOMRuZRAF0jph1YO?si=uNvbIX4URwuBkUt8WkBXkg" target="_blank" rel="noopener noreferrer">
-              <img src="https://i.scdn.co/image/ab67616d0000b273f037af17546fe40b5443bd80" alt="ur my idol artwork" width="320" height="320" loading="lazy" decoding="async">
-              <div class="release-body">
-                <h3>ur my idol</h3>
-                <p class="release-meta">0708 — 18 Jun 2026 — Spotify</p>
+          <article class="release-card" data-id="41STnYSwMJh8Quysu1FeVo" data-date="2026-08-18">
+            <img src="https://i.scdn.co/image/ab67616d0000b2734141ff0d7ff4c5742481165f" srcset="https://i.scdn.co/image/ab67616d00001e024141ff0d7ff4c5742481165f 300w, https://i.scdn.co/image/ab67616d0000b2734141ff0d7ff4c5742481165f 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">KEEP IT CLOSE</h3>
+              <p class="release-meta"><span>0708</span> <span>18 Aug 2026, single</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/41STnYSwMJh8Quysu1FeVo" target="_blank" rel="noopener noreferrer" aria-label="Play KEEP IT CLOSE on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/keep-it-close-single/6798953321" target="_blank" rel="noopener noreferrer" aria-label="Play KEEP IT CLOSE on Apple Music">Apple Music</a>
               </div>
-            </a>
+            </div>
           </article>
-
-          <article class="release-card">
-            <a href="https://open.spotify.com/album/6j7dd9guEII6ICBhPohNvc?si=CMQmSHDUTlyuZTr50sAnMA" target="_blank" rel="noopener noreferrer">
-              <img src="https://i.scdn.co/image/ab67616d0000b2730de4b8b9cefae354f289aab3" alt="HARD artwork" width="320" height="320" loading="lazy" decoding="async">
-              <div class="release-body">
-                <h3>HARD</h3>
-                <p class="release-meta">BREADY — 29 Jul 2025 — Spotify</p>
+          <article class="release-card" data-id="3DraOf9DYIhSM0LWckFJEP" data-date="2026-07-29">
+            <img src="https://i.scdn.co/image/ab67616d0000b273971b9dbbc791437331d02392" srcset="https://i.scdn.co/image/ab67616d00001e02971b9dbbc791437331d02392 300w, https://i.scdn.co/image/ab67616d0000b273971b9dbbc791437331d02392 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">HARD 3</h3>
+              <p class="release-meta"><span>BREADY, Jhhzwiep, 0708</span> <span>29 Jul 2026, album</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/3DraOf9DYIhSM0LWckFJEP" target="_blank" rel="noopener noreferrer" aria-label="Play HARD 3 on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/hard-3/6819807287" target="_blank" rel="noopener noreferrer" aria-label="Play HARD 3 on Apple Music">Apple Music</a>
               </div>
-            </a>
+            </div>
           </article>
-
-          <article class="release-card">
-            <a href="https://open.spotify.com/track/5FXx35SqfEJkRvsym6VTnC" target="_blank" rel="noopener noreferrer">
-              <img src="https://i.scdn.co/image/ab67616d0000b2737383c8527275c1cb68fdd93b" alt="CRISTAL artwork" width="320" height="320" loading="lazy" decoding="async">
-              <div class="release-body">
-                <h3>CRISTAL</h3>
-                <p class="release-meta">0708, Johan Derksen — 9 Jul 2026 — Spotify</p>
+          <article class="release-card" data-id="4biOA5YOGtiAFJIbvy8vo3" data-date="2026-07-14">
+            <img src="https://i.scdn.co/image/ab67616d0000b273be75fa0ab5834b98310c03bf" srcset="https://i.scdn.co/image/ab67616d00001e02be75fa0ab5834b98310c03bf 300w, https://i.scdn.co/image/ab67616d0000b273be75fa0ab5834b98310c03bf 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">empty sidewalk</h3>
+              <p class="release-meta"><span>0708</span> <span>14 Jul 2026, single</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/4biOA5YOGtiAFJIbvy8vo3" target="_blank" rel="noopener noreferrer" aria-label="Play empty sidewalk on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/empty-sidewalk-single/6791102774" target="_blank" rel="noopener noreferrer" aria-label="Play empty sidewalk on Apple Music">Apple Music</a>
               </div>
-            </a>
+            </div>
           </article>
-
-          <article class="release-card">
-            <a href="https://open.spotify.com/track/2Ak2jeZF4KCEm3JsYmTah2" target="_blank" rel="noopener noreferrer">
-              <img src="https://i.scdn.co/image/ab67616d0000b273e91df93c466a3d560a8817d9" alt="GOD DOES NOT EXIST artwork" width="320" height="320" loading="lazy" decoding="async">
-              <div class="release-body">
-                <h3>GOD DOES NOT EXIST</h3>
-                <p class="release-meta">0708, Johan Derksen — 8 Jul 2026 — Spotify</p>
+          <article class="release-card" data-id="6qGi3Too4dl4y5nuhivaqf" data-date="2026-07-09">
+            <img src="https://i.scdn.co/image/ab67616d0000b2737383c8527275c1cb68fdd93b" srcset="https://i.scdn.co/image/ab67616d00001e027383c8527275c1cb68fdd93b 300w, https://i.scdn.co/image/ab67616d0000b2737383c8527275c1cb68fdd93b 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">CRISTAL</h3>
+              <p class="release-meta"><span>0708</span> <span>9 Jul 2026, single</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/6qGi3Too4dl4y5nuhivaqf" target="_blank" rel="noopener noreferrer" aria-label="Play CRISTAL on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/cristal-single/6788037095" target="_blank" rel="noopener noreferrer" aria-label="Play CRISTAL on Apple Music">Apple Music</a>
               </div>
-            </a>
+            </div>
           </article>
-
-          <article class="release-card">
-            <a href="https://open.spotify.com/track/4f10MdERFl9XAvhnOByIlP" target="_blank" rel="noopener noreferrer">
-              <img src="https://i.scdn.co/image/ab67616d0000b273955426a22a25c65c9ed0b0b9" alt="sacrefice artwork" width="320" height="320" loading="lazy" decoding="async">
-              <div class="release-body">
-                <h3>sacrefice</h3>
-                <p class="release-meta">0708, Johan Derksen — 7 Jul 2026 — Spotify</p>
+          <article class="release-card" data-id="5bGzv1WFUcaTL4gcGlnceU" data-date="2026-07-08">
+            <img src="https://i.scdn.co/image/ab67616d0000b273e91df93c466a3d560a8817d9" srcset="https://i.scdn.co/image/ab67616d00001e02e91df93c466a3d560a8817d9 300w, https://i.scdn.co/image/ab67616d0000b273e91df93c466a3d560a8817d9 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">GOD DOES NOT EXIST</h3>
+              <p class="release-meta"><span>0708</span> <span>8 Jul 2026, single</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/5bGzv1WFUcaTL4gcGlnceU" target="_blank" rel="noopener noreferrer" aria-label="Play GOD DOES NOT EXIST on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/god-does-not-exist-single/6788037130" target="_blank" rel="noopener noreferrer" aria-label="Play GOD DOES NOT EXIST on Apple Music">Apple Music</a>
               </div>
-            </a>
+            </div>
           </article>
-
-          <article class="release-card">
-            <a href="https://open.spotify.com/track/1frEKMILVyyxiTs4B2e8ep" target="_blank" rel="noopener noreferrer">
-              <img src="https://i.scdn.co/image/ab67616d0000b273b580262f691dbba80ccc3ca1" alt="i could have saved u artwork" width="320" height="320" loading="lazy" decoding="async">
-              <div class="release-body">
-                <h3>i could have saved u</h3>
-                <p class="release-meta">0708, Johan Derksen — 4 Jul 2026</p>
+          <article class="release-card" data-id="55vPVv4x17VumiJvHp8PxX" data-date="2026-07-07">
+            <img src="https://i.scdn.co/image/ab67616d0000b273955426a22a25c65c9ed0b0b9" srcset="https://i.scdn.co/image/ab67616d00001e02955426a22a25c65c9ed0b0b9 300w, https://i.scdn.co/image/ab67616d0000b273955426a22a25c65c9ed0b0b9 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">sacrefice</h3>
+              <p class="release-meta"><span>0708</span> <span>7 Jul 2026, single</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/55vPVv4x17VumiJvHp8PxX" target="_blank" rel="noopener noreferrer" aria-label="Play sacrefice on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/sacrefice-single/6786039531" target="_blank" rel="noopener noreferrer" aria-label="Play sacrefice on Apple Music">Apple Music</a>
               </div>
-            </a>
+            </div>
           </article>
-
-          <article class="release-card">
-            <a href="https://open.spotify.com/track/3xbnoInKBonrf6dsZFZE4P" target="_blank" rel="noopener noreferrer">
-              <img src="https://i.scdn.co/image/ab67616d0000b273ecf84c473d2ce7341dbf5016" alt="CONCRETE PULSE artwork" width="320" height="320" loading="lazy" decoding="async">
-              <div class="release-body">
-                <h3>CONCRETE PULSE</h3>
-                <p class="release-meta">0708, sem wilting — 2 Jul 2026</p>
+          <article class="release-card" data-id="28iq0wRtXyed0tRafgvT00" data-date="2026-07-04">
+            <img src="https://i.scdn.co/image/ab67616d0000b273b580262f691dbba80ccc3ca1" srcset="https://i.scdn.co/image/ab67616d00001e02b580262f691dbba80ccc3ca1 300w, https://i.scdn.co/image/ab67616d0000b273b580262f691dbba80ccc3ca1 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">i could have saved u</h3>
+              <p class="release-meta"><span>0708</span> <span>4 Jul 2026, single</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/28iq0wRtXyed0tRafgvT00" target="_blank" rel="noopener noreferrer" aria-label="Play i could have saved u on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/i-could-have-saved-u-single/6785697110" target="_blank" rel="noopener noreferrer" aria-label="Play i could have saved u on Apple Music">Apple Music</a>
               </div>
-            </a>
+            </div>
           </article>
-
+          <article class="release-card" data-id="3oBM7h5LnRcHk4H9RZR4Cg" data-date="2026-07-02">
+            <img src="https://i.scdn.co/image/ab67616d0000b273ecf84c473d2ce7341dbf5016" srcset="https://i.scdn.co/image/ab67616d00001e02ecf84c473d2ce7341dbf5016 300w, https://i.scdn.co/image/ab67616d0000b273ecf84c473d2ce7341dbf5016 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">CONCRETE PULSE</h3>
+              <p class="release-meta"><span>0708</span> <span>2 Jul 2026, single</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/3oBM7h5LnRcHk4H9RZR4Cg" target="_blank" rel="noopener noreferrer" aria-label="Play CONCRETE PULSE on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/concrete-pulse-single/6782207408" target="_blank" rel="noopener noreferrer" aria-label="Play CONCRETE PULSE on Apple Music">Apple Music</a>
+              </div>
+            </div>
+          </article>
+          <article class="release-card" data-id="6yX7TpcvbVRm5NAsvCCLxy" data-date="2026-06-22">
+            <img src="https://i.scdn.co/image/ab67616d0000b2738541fd76804bb67aa8b9f5b6" srcset="https://i.scdn.co/image/ab67616d00001e028541fd76804bb67aa8b9f5b6 300w, https://i.scdn.co/image/ab67616d0000b2738541fd76804bb67aa8b9f5b6 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">NEON KICKS</h3>
+              <p class="release-meta"><span>0708</span> <span>22 Jun 2026, single</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/6yX7TpcvbVRm5NAsvCCLxy" target="_blank" rel="noopener noreferrer" aria-label="Play NEON KICKS on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/neon-kicks-single/6780805601" target="_blank" rel="noopener noreferrer" aria-label="Play NEON KICKS on Apple Music">Apple Music</a>
+              </div>
+            </div>
+          </article>
+          <article class="release-card" data-id="46b1adty7v24p344g7ZRG3" data-date="2026-06-21">
+            <img src="https://i.scdn.co/image/ab67616d0000b27354d2c58cd8f2f8eedacd1234" srcset="https://i.scdn.co/image/ab67616d00001e0254d2c58cd8f2f8eedacd1234 300w, https://i.scdn.co/image/ab67616d0000b27354d2c58cd8f2f8eedacd1234 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">PINK DANCE</h3>
+              <p class="release-meta"><span>0708</span> <span>21 Jun 2026, single</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/46b1adty7v24p344g7ZRG3" target="_blank" rel="noopener noreferrer" aria-label="Play PINK DANCE on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/pink-dance-single/6780805732" target="_blank" rel="noopener noreferrer" aria-label="Play PINK DANCE on Apple Music">Apple Music</a>
+              </div>
+            </div>
+          </article>
+          <article class="release-card" data-id="0XZvcKsn581vnVoidmkCzU" data-date="2026-06-19">
+            <img src="https://i.scdn.co/image/ab67616d0000b27348d2b901d01a64669969c0f8" srcset="https://i.scdn.co/image/ab67616d00001e0248d2b901d01a64669969c0f8 300w, https://i.scdn.co/image/ab67616d0000b27348d2b901d01a64669969c0f8 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">i'm still here</h3>
+              <p class="release-meta"><span>0708</span> <span>19 Jun 2026, single</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/0XZvcKsn581vnVoidmkCzU" target="_blank" rel="noopener noreferrer" aria-label="Play i'm still here on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/im-still-here-single/6777183864" target="_blank" rel="noopener noreferrer" aria-label="Play i'm still here on Apple Music">Apple Music</a>
+              </div>
+            </div>
+          </article>
+          <article class="release-card" data-id="0iHVEJ2lDDGtq1FERMVMT0" data-date="2026-06-19">
+            <img src="https://i.scdn.co/image/ab67616d0000b273aed248d7b600765bb6639efd" srcset="https://i.scdn.co/image/ab67616d00001e02aed248d7b600765bb6639efd 300w, https://i.scdn.co/image/ab67616d0000b273aed248d7b600765bb6639efd 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">rumble in my head</h3>
+              <p class="release-meta"><span>0708</span> <span>19 Jun 2026, single</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/0iHVEJ2lDDGtq1FERMVMT0" target="_blank" rel="noopener noreferrer" aria-label="Play rumble in my head on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/rumble-in-my-head-single/6777180113" target="_blank" rel="noopener noreferrer" aria-label="Play rumble in my head on Apple Music">Apple Music</a>
+              </div>
+            </div>
+          </article>
+          <article class="release-card" data-id="5eZkARXBaIsSDFKYidCW6D" data-date="2026-06-18">
+            <img src="https://i.scdn.co/image/ab67616d0000b273fe0bf95cb4d44f5d0bd974de" srcset="https://i.scdn.co/image/ab67616d00001e02fe0bf95cb4d44f5d0bd974de 300w, https://i.scdn.co/image/ab67616d0000b273fe0bf95cb4d44f5d0bd974de 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">creekside bracelet</h3>
+              <p class="release-meta"><span>0708</span> <span>18 Jun 2026, single</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/5eZkARXBaIsSDFKYidCW6D" target="_blank" rel="noopener noreferrer" aria-label="Play creekside bracelet on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/creekside-bracelet-single/6777181635" target="_blank" rel="noopener noreferrer" aria-label="Play creekside bracelet on Apple Music">Apple Music</a>
+              </div>
+            </div>
+          </article>
+          <article class="release-card" data-id="4Dw2DVoOMRuZRAF0jph1YO" data-date="2026-06-18">
+            <img src="https://i.scdn.co/image/ab67616d0000b273f037af17546fe40b5443bd80" srcset="https://i.scdn.co/image/ab67616d00001e02f037af17546fe40b5443bd80 300w, https://i.scdn.co/image/ab67616d0000b273f037af17546fe40b5443bd80 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">ur my idol</h3>
+              <p class="release-meta"><span>0708</span> <span>18 Jun 2026, single</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/4Dw2DVoOMRuZRAF0jph1YO" target="_blank" rel="noopener noreferrer" aria-label="Play ur my idol on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/ur-my-idol-single/6777180156" target="_blank" rel="noopener noreferrer" aria-label="Play ur my idol on Apple Music">Apple Music</a>
+              </div>
+            </div>
+          </article>
+          <article class="release-card" data-id="5iiynXis0HrwYUCgqJMQC9" data-date="2026-06-01">
+            <img src="https://i.scdn.co/image/ab67616d0000b2731a975d6eb7be7fa924343aea" srcset="https://i.scdn.co/image/ab67616d00001e021a975d6eb7be7fa924343aea 300w, https://i.scdn.co/image/ab67616d0000b2731a975d6eb7be7fa924343aea 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">4 am vibes</h3>
+              <p class="release-meta"><span>0708</span> <span>1 Jun 2026, single</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/5iiynXis0HrwYUCgqJMQC9" target="_blank" rel="noopener noreferrer" aria-label="Play 4 am vibes on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/4-am-vibes-single/6771561283" target="_blank" rel="noopener noreferrer" aria-label="Play 4 am vibes on Apple Music">Apple Music</a>
+              </div>
+            </div>
+          </article>
+          <article class="release-card" data-id="2dLmQNOKkhcJutKAWnhapG" data-date="2025-09-29">
+            <img src="https://i.scdn.co/image/ab67616d0000b273e220239d738665887e7fa626" srcset="https://i.scdn.co/image/ab67616d00001e02e220239d738665887e7fa626 300w, https://i.scdn.co/image/ab67616d0000b273e220239d738665887e7fa626 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">HARD 2</h3>
+              <p class="release-meta"><span>BREADY, Jhhzwiep, 0708</span> <span>29 Sep 2025, album</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/2dLmQNOKkhcJutKAWnhapG" target="_blank" rel="noopener noreferrer" aria-label="Play HARD 2 on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/hard-2/6819794302" target="_blank" rel="noopener noreferrer" aria-label="Play HARD 2 on Apple Music">Apple Music</a>
+              </div>
+            </div>
+          </article>
+          <article class="release-card" data-id="6j7dd9guEII6ICBhPohNvc" data-date="2025-07-29">
+            <img src="https://i.scdn.co/image/ab67616d0000b2730de4b8b9cefae354f289aab3" srcset="https://i.scdn.co/image/ab67616d00001e020de4b8b9cefae354f289aab3 300w, https://i.scdn.co/image/ab67616d0000b2730de4b8b9cefae354f289aab3 640w" sizes="(max-width: 560px) 112px, (max-width: 720px) 48vw, (max-width: 1100px) 31vw, 23vw" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <div class="release-body">
+              <h3 class="release-title">HARD</h3>
+              <p class="release-meta"><span>BREADY, Jhhzwiep, 0708</span> <span>29 Jul 2025, single</span></p>
+              <div class="release-listen-links">
+                <a href="https://open.spotify.com/album/6j7dd9guEII6ICBhPohNvc" target="_blank" rel="noopener noreferrer" aria-label="Play HARD on Spotify">Spotify</a>
+                <a href="https://music.apple.com/nl/album/hard-single/1831492811" target="_blank" rel="noopener noreferrer" aria-label="Play HARD on Apple Music">Apple Music</a>
+              </div>
+            </div>
+          </article>
+          <!-- releases:end -->
         </div>
 
-        <p class="catalogue-note">Release data and artwork are provided by Spotify and the site catalogue.</p>
+        <p class="catalogue-note" id="catalogueEmpty" hidden>No releases match your search.</p>
+
+        <p class="catalogue-note">Release data and artwork are provided by Spotify.</p>
       </section>
     </main>
 
     <footer class="site-footer">
       <p class="footer-brand">0708</p>
       <div class="footer-links">
-        <a href="https://open.spotify.com/artist/3ALqcftkgIiEwVx1mdzdKh" target="_blank" rel="noopener noreferrer" aria-label="Open 0708 on Spotify">Spotify</a>
-        <a href="https://www.instagram.com/0708nl" target="_blank" rel="noopener noreferrer" aria-label="Open 0708 on Instagram">Instagram</a>
-        <a href="https://soundcloud.com/0708nl" target="_blank" rel="noopener noreferrer" aria-label="Open 0708 on SoundCloud">SoundCloud</a>
-        <a href="https://www.youtube.com/@0708" target="_blank" rel="noopener noreferrer" aria-label="Open 0708 on YouTube">YouTube</a>
-        <a href="mailto:contact@0708.nl" aria-label="Email contact@0708.nl">Email</a>
+        <a href="https://open.spotify.com/artist/3ALqcftkgIiEwVx1mdzdKh" target="_blank" rel="noopener noreferrer">Spotify</a>
+        <a href="https://www.instagram.com/0708_official" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://soundcloud.com/0708-sc/tracks" target="_blank" rel="noopener noreferrer">SoundCloud</a>
+        <a href="https://www.youtube.com/channel/UCCvzz7Dw5_YfevCQTTdHyDA" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="mailto:contact@0708.nl">Email</a>
         <a href="/privacy/">Privacy</a>
       </div>
-      <p class="footer-meta">© 2026 0708. All rights reserved.</p>
+      <p class="footer-meta">© <span data-year>2027</span> 0708. All rights reserved.</p>
     </footer>
 
-    <script src="/script.js?v=7"></script>
   </body>
 </html>

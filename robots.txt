@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Sitemap: https://0708.nl/sitemap.xml
+Sitemap: https://www.0708.nl/sitemap.xml
 
 # Helpful for AI and search crawlers
 User-agent: GPTBot

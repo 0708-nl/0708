@@ -1,45 +1,46 @@
 # 0708 website
 
-Responsive artist website with native Vercel Functions for Spotify metadata and contact-form delivery. A standalone Express server remains available for local development or non-Vercel hosting.
+The website of 0708: plain HTML, CSS and JavaScript, plus one Vercel Function that reads the releases from Spotify. There is no build step.
 
-## Deploy on Vercel
+## Where to find things
 
-Vercel automatically deploys the files in `api/` as `/api/latest-tracks` and `/api/contact`.
+- Homepage: `index.html`
+- Other pages: `about/`, `music/`, `hard-techno-artist/`, `privacy/` and `404.html`
+- Colors and layout: `styles.css`
+- Menu, releases and search: `script.js`
+- New Year fireworks: `fireworks.js` (only on 1 January, Dutch time). The Christmas look (December) is in `styles.css`.
+- Releases from Spotify, with Apple Music links: `api/releases.mjs`
 
-Before redeploying, add these Environment Variables in **Vercel Project > Settings > Environment Variables** for Production (and Preview if needed):
+After changing `styles.css` or `script.js`, raise the number in `?v=46` in every HTML file so visitors get the new version.
 
-- `SPOTIFY_CLIENT_ID`
-- `SPOTIFY_CLIENT_SECRET`
-- `SPOTIFY_ARTIST_ID` (optional; defaults to 0708)
-- `SPOTIFY_MARKET` (optional; defaults to `NL`)
+## Releases
 
-After adding or changing environment variables, redeploy the latest deployment. The browser never receives the client secret.
+New releases appear on the site automatically. A saved copy is used when Spotify is down. Refresh that copy after a new release:
+
+```bash
+npm run update-releases
+```
+
+This updates `api/_fallback-releases.mjs`, `index.html` and `music/index.html`. Do not edit the releases in those files by hand.
+
+On Apple Music the artist is listed as `07:08`. The Apple links are matched by title and release date.
 
 ## Run locally
 
-1. Open a terminal in `server`.
-2. Run `npm install`.
-3. Copy `.env.example` to `.env` and add Spotify credentials if the Spotify metadata API is needed.
-4. Run `npm start`.
-5. Open `http://localhost:3000`.
+```bash
+npm start
+```
 
-The release metadata API remains available at `/api/latest-tracks`. Locally, the Express server reads Spotify credentials from `server/.env`; on Vercel, the serverless function reads them from the project Environment Variables.
+Open `http://localhost:4173`. To load live releases, copy `.env.example` to `.env` and add the Spotify keys. Without them you see the saved list.
 
-If Spotify or its credentials are temporarily unavailable, both server implementations fall back to `data/latest-tracks.json`.
+## Vercel
 
-## Content updates
+Set `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` in **Project > Settings > Environment Variables**. Never commit `.env`.
 
-- Main page content: `index.html`
-- Bio page: `bio/index.html`
-- Contact page: `contact/index.html`
-- Colors and layout: `styles.css`
-- Secondary-page layout: `theme.css`
-- Navigation, contact form, and Spotify-card behavior: `script.js`
+The main address is `www.0708.nl`; `0708.nl` redirects to it. Keep it that way in Vercel, because the pages and the sitemap use the `www` address.
 
-## Contact form
+## Photo
 
-The form posts to `/api/contact`, which validates the message and forwards it to FormSubmit. If that API is unavailable, the browser submits directly to FormSubmit instead. FormSubmit may require a one-time email activation for `contact@0708.nl`.
+The About photo is `bio/pfp-*` (480 and 900 pixels wide). The homepage uses `bio/hero-*` (1100, 1800, 2600 and 3611 pixels wide), a wider and sharper version of that photo made with AI. When you replace it, replace all of those files. `bio/pfp.jpg` is the original and is not put online.
 
-Never commit the real `.env` file or Spotify client secret.
-
-`server/.env` is already covered by `.gitignore`. The production server also blocks public requests to `/server` and denies dotfiles.
+On the homepage the name stands behind the car. `bio/car-line.svg` is the line along the horizon and roof that makes this work, so it only fits this photo. The page background is `bio/glow.webp` (the evening light) with `bio/asphalt.webp` (fine road grain) on top.

@@ -7,7 +7,7 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const port = Number(process.env.PORT || 4173);
 
 try {
-  const envFile = await readFile(join(root, 'server', '.env'), 'utf8');
+  const envFile = await readFile(join(root, '.env'), 'utf8');
   envFile.split(/\r?\n/).forEach((line) => {
     const match = line.match(/^([^#][^=]*)=(.*)$/);
     if (!match) return;
@@ -26,8 +26,7 @@ try {
   // Vercel injects environment variables; the local file is optional.
 }
 
-const { GET: latestTracks } = await import('../api/latest-tracks.mjs');
-const { POST: submitContact } = await import('../api/contact.mjs');
+const { GET: allReleases } = await import('../api/releases.mjs');
 
 const mimeTypes = {
   '.css': 'text/css; charset=utf-8',
@@ -36,7 +35,11 @@ const mimeTypes = {
   '.jpeg': 'image/jpeg',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
   '.svg': 'image/svg+xml',
+  '.avif': 'image/avif',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
   '.webmanifest': 'application/manifest+json; charset=utf-8'
 };
 
@@ -48,15 +51,9 @@ async function sendWebResponse(response, res) {
   res.end(Buffer.from(await response.arrayBuffer()));
 }
 
-async function toWebRequest(req) {
-  const chunks = [];
-  for await (const chunk of req) chunks.push(chunk);
-  const body = chunks.length ? Buffer.concat(chunks) : undefined;
-  return new Request(`http://localhost:${port}${req.url}`, {
-    method: req.method,
-    headers: req.headers,
-    body
-  });
+async function sendNotFound(res) {
+  res.writeHead(404, { 'Content-Type': mimeTypes['.html'] });
+  res.end(await readFile(join(root, '404.html')));
 }
 
 createServer(async (req, res) => {
@@ -67,19 +64,14 @@ createServer(async (req, res) => {
     res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 
-    if (url.pathname === '/api/latest-tracks' && req.method === 'GET') {
-      await sendWebResponse(await latestTracks(), res);
+    if (url.pathname === '/api/releases' && req.method === 'GET') {
+      await sendWebResponse(await allReleases(), res);
       return;
     }
 
-    if (url.pathname === '/api/contact' && req.method === 'POST') {
-      await sendWebResponse(await submitContact(await toWebRequest(req)), res);
-      return;
-    }
-
-    const blockedPath = /^(?:\/api(?:\/|$)|\/server(?:\/|$)|\/scripts(?:\/|$)|\/\.github(?:\/|$)|\/package\.json$|\/README[^/]*$|\/about-me\.js$|\/spotify\.js$)/i;
+    const blockedPath = /^(?:\/api(?:\/|$)|\/scripts(?:\/|$)|\/package\.json$|\/vercel\.json$|\/README[^/]*$)/i;
     if (blockedPath.test(url.pathname) || url.pathname.includes('/.')) {
-      res.writeHead(404).end('Not found');
+      await sendNotFound(res);
       return;
     }
 
@@ -104,11 +96,11 @@ createServer(async (req, res) => {
 
     const data = await readFile(filePath);
     res.setHeader('Content-Type', mimeTypes[extname(filePath)] || 'application/octet-stream');
-    res.setHeader('Cache-Control', extname(filePath) === '.html' ? 'no-cache' : 'public, max-age=3600');
+    res.setHeader('Cache-Control', 'no-cache');
     res.setHeader('Content-Length', data.length);
     res.end(req.method === 'HEAD' ? undefined : data);
   } catch {
-    res.writeHead(404).end('Not found');
+    await sendNotFound(res);
   }
 }).listen(port, '127.0.0.1', () => {
   console.log(`Vercel-style preview running at http://127.0.0.1:${port}`);
