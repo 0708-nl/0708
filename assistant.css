@@ -1,5 +1,5 @@
 :root {
-  --assistant-accent: #f04b32;
+  --assistant-accent: var(--sunset, #ff5a12);
   --assistant-bg: #0c0c0c;
   --assistant-panel: #111111;
   --assistant-border: rgba(255, 255, 255, 0.13);
@@ -16,7 +16,7 @@
   z-index: 9998;
   right: max(22px, env(safe-area-inset-right));
   bottom: max(22px, env(safe-area-inset-bottom));
-  font-family: Inter, system-ui, sans-serif;
+  font-family: 'Archivo', system-ui, sans-serif;
   color: #f4f1ea;
 }
 
@@ -74,9 +74,10 @@
   position: absolute;
   right: 0;
   bottom: 72px;
-  width: min(390px, calc(100vw - 28px));
+  width: min(390px, calc(100vw - 44px));
+  height: min(620px, calc(100vh - 120px));
   height: min(620px, calc(100dvh - 120px));
-  min-height: 420px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -168,7 +169,7 @@
 }
 
 .assistant-messages {
-  min-height: 80px;
+  min-height: 0;
   padding: 12px 16px;
   flex: 1;
   display: flex;
@@ -201,8 +202,8 @@
 
 .assistant-message--user {
   align-self: flex-end;
-  border-color: rgba(240, 75, 50, 0.3);
-  background: rgba(240, 75, 50, 0.12);
+  border-color: rgba(255, 90, 18, 0.3);
+  background: rgba(255, 90, 18, 0.12);
 }
 
 .assistant-message-name {
@@ -261,11 +262,11 @@
   background: transparent;
   color: #fff;
   font: inherit;
-  font-size: 12px;
+  font-size: 16px;
 }
 
 .assistant-form input::placeholder {
-  color: #77736c;
+  color: #a7a29a;
 }
 
 .assistant-form button {
@@ -287,8 +288,8 @@
 
 .assistant-footnote {
   margin: 9px 16px 13px;
-  color: #77736c;
-  font-size: 9px;
+  color: #a7a29a;
+  font-size: 11px;
   line-height: 1.5;
 }
 
@@ -330,9 +331,10 @@
   .assistant-panel {
     position: fixed;
     right: 10px;
-    bottom: calc(76px + env(safe-area-inset-bottom));
+    bottom: max(76px, calc(68px + env(safe-area-inset-bottom)));
     width: calc(100vw - 20px);
-    height: min(640px, calc(100dvh - 100px));
+    height: min(640px, calc(100vh - 100px));
+    height: min(640px, calc(100dvh - max(86px, calc(78px + env(safe-area-inset-bottom)))));
   }
 
   .assistant-launcher {
@@ -347,4 +349,11 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+@media (max-height: 520px) {
+  .assistant-intro { display: none; }
+  .assistant-header { min-height: 48px; padding: 6px 12px; }
+  .assistant-footnote { margin-block: 4px; }
+  .assistant-suggestions { display: none; }
 }

@@ -1,13 +1,14 @@
 {
   "name": "0708-site",
   "version": "1.0.0",
-  "scripts": {
-    "start": "npm --prefix server start",
-    "preview:vercel": "node scripts/preview-vercel.mjs",
-    "check": "node --check script.js && node --check spotify.js && node --check about-me.js && node --check server/index.js && node --check api/latest-tracks.mjs && node --check api/releases.mjs && node --check scripts/generate-profile.js && node --check scripts/preview-vercel.mjs",
-    "gen-profile": "node scripts/generate-profile.js"
+  "private": true,
+  "engines": {
+    "node": ">=22"
   },
-  "devDependencies": {
-    "sharp": "^0.35.3"
+  "scripts": {
+    "start": "node scripts/preview-vercel.mjs",
+    "check": "node --check script.js && node --check fireworks.js && node --check api/releases.mjs && node --check scripts/update-releases.mjs && node --check scripts/preview-vercel.mjs && node --check assistant.js && node --check api/assistant.mjs && node --check scripts/test-assistant.mjs",
+    "update-releases": "node scripts/update-releases.mjs",
+    "test:assistant": "node scripts/test-assistant.mjs"
   }
 }

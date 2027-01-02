@@ -1,10 +1,32 @@
-(() => {
+(async () => {
+  if (document.getElementById('0708-assistant-root')) return;
+
+  async function fetchWithTimeout(url, options, timeout) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
+    try { return await fetch(url, { ...options, signal: controller.signal }); }
+    finally { clearTimeout(timer); }
+  }
+
+  try {
+    const response = await fetchWithTimeout('/api/assistant', { headers: { Accept: 'application/json' }, cache: 'no-store' }, 5000);
+    const status = response.ok ? await response.json() : null;
+    if (status?.enabled !== true) return;
+  } catch {
+    return; // A missing/unconfigured assistant must not affect the rest of the site.
+  }
   if (document.getElementById('0708-assistant-root')) return;
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = '/assistant.css?v=1';
+  stylesheet.href = '/assistant.css?v=2';
+  const stylesheetReady = new Promise(resolve => {
+    stylesheet.addEventListener('load', () => resolve(true), { once: true });
+    stylesheet.addEventListener('error', () => resolve(false), { once: true });
+  });
   document.head.append(stylesheet);
+  if (!(await stylesheetReady)) { stylesheet.remove(); return; }
+  if (document.getElementById('0708-assistant-root')) return;
 
   const root = document.createElement('div');
   root.id = '0708-assistant-root';
@@ -52,7 +74,7 @@
         <input id="assistant-input" name="message" type="text" maxlength="1500" placeholder="Ask about 0708..." autocomplete="off" required>
         <button type="submit" aria-label="Send message"><span aria-hidden="true">↑</span></button>
       </form>
-      <p class="assistant-footnote">AI-generated answers can make mistakes. For official enquiries: <a href="mailto:contact@0708.nl">contact@0708.nl</a>.</p>
+      <p class="assistant-footnote">AI answers can make mistakes. Messages go to OpenAI; don’t share sensitive info. <a href="/privacy/">Privacy</a> · <a href="mailto:contact@0708.nl">Contact</a>.</p>
     </section>
   `;
 
@@ -73,6 +95,11 @@
     launcher.setAttribute('aria-expanded', String(open));
     launcher.setAttribute('aria-label', open ? 'Close 0708 assistent' : 'Open 0708 assistent');
     if (open) input.focus();
+    else launcher.focus();
+  }
+
+  function responseUnavailable(error) {
+    return error?.name === 'AbortError' || error?.name === 'TypeError';
   }
 
   function addMessage(role, text, extraClass = '') {
@@ -96,7 +123,7 @@
 
   async function sendMessage(text) {
     const clean = text.trim();
-    if (!clean || waiting) return;
+    if (!clean || clean.length > 1500 || waiting) return;
 
     waiting = true;
     input.disabled = true;
@@ -104,29 +131,30 @@
     suggestions.hidden = true;
 
     addMessage('user', clean);
-    conversation.push({ role: 'user', content: clean });
+    const history = [...conversation.slice(-8), { role: 'user', content: clean }];
     const typing = addMessage('assistant', 'Thinking...', 'assistant-message--typing');
 
     try {
-      const response = await fetch('/api/assistant', {
+      const response = await fetchWithTimeout('/api/assistant', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ messages: conversation.slice(-10) })
-      });
+        body: JSON.stringify({ messages: history })
+      }, 30000);
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || 'Something went wrong. Try again.');
+      if (!response.ok || typeof data.reply !== 'string' || !data.reply.trim()) throw new Error(data.error || 'Something went wrong. Try again.');
       typing.querySelector('p').textContent = data.reply;
       typing.classList.remove('assistant-message--typing');
-      conversation.push({ role: 'assistant', content: data.reply });
+      conversation.splice(0, conversation.length, ...history, { role: 'assistant', content: data.reply });
+      if (conversation.length > 8) conversation.splice(0, conversation.length - 8);
     } catch (error) {
-      typing.querySelector('p').textContent = error.message || 'The connection dropped. Please try again.';
+      typing.querySelector('p').textContent = responseUnavailable(error) ? 'The connection dropped. Please try again.' : (error.message || 'Something went wrong. Try again.');
       typing.classList.remove('assistant-message--typing');
-      conversation.pop();
+      if (!panel.hidden) input.value = clean;
     } finally {
       waiting = false;
       input.disabled = false;
       form.querySelector('button').disabled = false;
-      input.focus();
+      if (!panel.hidden) input.focus();
       messagesElement.scrollTop = messagesElement.scrollHeight;
     }
   }
@@ -150,7 +178,6 @@
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && !panel.hidden) {
       setOpen(false);
-      launcher.focus();
     }
   });
 })();
