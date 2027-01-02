@@ -7,7 +7,7 @@
   },
   "scripts": {
     "start": "node scripts/preview-vercel.mjs",
-    "check": "node --check script.js && node --check fireworks.js && node --check api/releases.mjs && node --check scripts/update-releases.mjs && node --check scripts/preview-vercel.mjs",
+    "check": "node --check script.js && node --check fireworks.js && node --check api/releases.mjs && node --check scripts/update-releases.mjs && node --check scripts/preview-vercel.mjs && node --check api/release.mjs",
     "update-releases": "node scripts/update-releases.mjs"
   }
 }

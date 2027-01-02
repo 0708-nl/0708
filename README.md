@@ -11,7 +11,7 @@ The website of 0708: plain HTML, CSS and JavaScript, plus one Vercel Function th
 - New Year fireworks: `fireworks.js` (only on 1 January, Dutch time). The Christmas look (December) is in `styles.css`.
 - Releases from Spotify, with Apple Music links: `api/releases.mjs`
 
-After changing `styles.css` or `script.js`, raise the number in `?v=46` in every HTML file so visitors get the new version.
+After changing `styles.css` or `script.js`, raise the version in every HTML file and `api/release.mjs`. The press kit is at `press/`; shareable release pages use `/release/<spotify-album-id>/` and render server-side from the saved or live catalogue.
 
 ## Releases
 
@@ -21,7 +21,7 @@ New releases appear on the site automatically. A saved copy is used when Spotify
 npm run update-releases
 ```
 
-This updates `api/_fallback-releases.mjs`, `index.html` and `music/index.html`. Do not edit the releases in those files by hand.
+This updates `api/_fallback-releases.mjs`, `index.html`, `music/index.html` and release URLs in `sitemap.xml`. Run `npm run update-releases -- --from-saved` to regenerate the music and sitemap blocks offline. Do not edit generated release blocks by hand.
 
 On Apple Music the artist is listed as `07:08`. The Apple links are matched by title and release date.
 
