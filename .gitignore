@@ -2,12 +2,10 @@
 .env
 .env.*
 !.env.example
-server/.env
 .vercel/
 
 # Dependencies and local files
 node_modules/
-server/node_modules/
 *.log
 .DS_Store
 Thumbs.db
