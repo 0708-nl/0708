@@ -58,15 +58,23 @@
     if (!header || !navToggle) return;
     header.classList.remove('nav-open');
     navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', 'Open navigation');
   };
 
   if (header && navToggle && siteNav) {
+    document.documentElement.classList.add('js-nav');
+    const mobileNav = window.matchMedia('(max-width: 720px)');
+    navToggle.setAttribute('aria-label', 'Open navigation');
     navToggle.addEventListener('click', () => {
       const willOpen = navToggle.getAttribute('aria-expanded') !== 'true';
       header.classList.toggle('nav-open', willOpen);
       navToggle.setAttribute('aria-expanded', String(willOpen));
+      navToggle.setAttribute('aria-label', willOpen ? 'Close navigation' : 'Open navigation');
+      if (willOpen) siteNav.querySelector('a')?.focus();
     });
 
+    mobileNav.addEventListener('change', closeNavigation);
+    header.addEventListener('focusout', event => { if (event.relatedTarget && !header.contains(event.relatedTarget)) closeNavigation(); });
     siteNav.addEventListener('click', (event) => {
       if (event.target.closest('a')) closeNavigation();
     });
@@ -113,7 +121,7 @@
   };
 
   // Keep this markup the same as card in scripts/update-releases.mjs.
-  const createReleaseCard = (release, { featured = false, sizes = HOME_SIZES } = {}) => {
+  const createReleaseCard = (release, { featured = false, sizes = HOME_SIZES, detailsPage = false } = {}) => {
     const card = createElement('article', `release-card${featured ? ' release-card--featured' : ''}`);
     card.dataset.id = release.id;
     card.dataset.date = release.releaseDate || '';
@@ -151,6 +159,12 @@
       link.setAttribute('aria-label', `Play ${release.title} on ${label}`);
       links.append(link);
     });
+    if (detailsPage) {
+      const details = createElement('a', 'release-detail-link', 'Details & share');
+      details.href = '/release/' + encodeURIComponent(release.id) + '/';
+      details.setAttribute('aria-label', 'Release details for ' + release.title);
+      links.append(details);
+    }
     body.append(links);
     card.append(artwork, body);
     return card;
@@ -182,6 +196,20 @@
       .catch((error) => console.warn('Showing the saved releases:', error.message));
   }
 
+  const shareButton = document.querySelector('[data-share-release]');
+  if (shareButton) {
+    shareButton.hidden = false;
+    shareButton.addEventListener('click', async () => {
+      const url = document.querySelector('link[rel="canonical"]').href;
+      const feedback = document.getElementById('shareFeedback');
+      const select = () => { const input = document.getElementById('shareUrl'); input.focus(); input.select(); feedback.textContent = 'Select and copy the link below.'; };
+      try {
+        if (navigator.share) await navigator.share({ title: document.title, url });
+        else if (navigator.clipboard) { await navigator.clipboard.writeText(url); feedback.textContent = 'Link copied.'; }
+        else select();
+      } catch (error) { if (error.name !== 'AbortError') select(); }
+    });
+  }
   const releaseGrid = document.getElementById('releaseGrid');
   if (releaseGrid) {
     const search = document.getElementById('releaseSearch');
@@ -235,7 +263,7 @@
 
     loadReleases()
       .then((releases) => {
-        showReleases(releaseGrid, releases, { sizes: MUSIC_SIZES });
+        showReleases(releaseGrid, releases, { sizes: MUSIC_SIZES, detailsPage: true });
         updateCatalogue();
       })
       .catch((error) => console.warn('Showing the saved releases:', error.message));

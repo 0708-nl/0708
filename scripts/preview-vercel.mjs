@@ -27,6 +27,7 @@ try {
 }
 
 const { GET: allReleases } = await import('../api/releases.mjs');
+const { GET: releasePage } = await import('../api/release.mjs');
 
 const mimeTypes = {
   '.css': 'text/css; charset=utf-8',
@@ -35,6 +36,7 @@ const mimeTypes = {
   '.jpeg': 'image/jpeg',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.avif': 'image/avif',
@@ -69,6 +71,11 @@ createServer(async (req, res) => {
       return;
     }
 
+    if (/^\/release\/[^/]+\/?$/.test(url.pathname) && ['GET', 'HEAD'].includes(req.method)) {
+      const response = await releasePage(new Request(url));
+      if (req.method === 'HEAD') return await sendWebResponse(new Response(null, { status: response.status, headers: response.headers }), res);
+      return await sendWebResponse(response, res);
+    }
     const blockedPath = /^(?:\/api(?:\/|$)|\/scripts(?:\/|$)|\/package\.json$|\/vercel\.json$|\/README[^/]*$)/i;
     if (blockedPath.test(url.pathname) || url.pathname.includes('/.')) {
       await sendNotFound(res);

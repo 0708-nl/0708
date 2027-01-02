@@ -1256,3 +1256,48 @@ html.new-year-season .new-year-greeting {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Artist experience: targeted styles, no changes to the home layout. */
+@media(max-width:720px){
+  .site-nav{max-height:calc(100dvh - var(--header) - 2 * var(--header-gap) - 1rem);overflow-y:auto;overscroll-behavior:contain}
+  .site-nav a{justify-self:stretch}
+  html:not(.js-nav) .site-header:not(.nav-open){height:auto;flex-wrap:wrap}
+  html:not(.js-nav) .nav-toggle{display:none}
+  html:not(.js-nav) .site-nav{position:static;visibility:visible;opacity:1;margin:0;padding:0;background:none;border:0;width:100%;display:flex;flex-wrap:wrap;gap:0 .85rem}
+  html:not(.js-nav) .site-nav a{font-size:1rem;min-height:44px}
+}
+.music-page .release-detail-link{color:var(--sunset-light);font-weight:700}
+.release-back{margin-bottom:1.25rem}
+.release-detail-card,.press-intro,.press-panel,.press-image{border:1px solid rgba(255,255,255,.21);border-top-color:rgba(255,255,255,.38);border-radius:var(--radius);background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.025) 60%),rgba(16,12,12,.76);padding:clamp(1.1rem,3vw,2.5rem)}
+.release-detail-card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.25rem,4vw,4rem);align-items:start;max-width:1100px}
+.release-detail-art{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.release-detail-info{min-width:0}
+.release-page .release-detail-info h1{font-size:clamp(2rem,4.5vw,4.5rem);margin:.6rem 0 1rem;line-height:1;overflow-wrap:anywhere}
+.release-detail-artist{color:var(--muted);font-weight:600}
+.release-detail-info h2{font-size:1.35rem;margin-top:1.5rem}
+.release-detail-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.75rem}
+.release-detail-note{color:var(--muted);margin-top:.75rem}
+.release-share{margin-top:1.75rem;border-top:1px solid var(--line);padding-top:1.25rem}
+.release-share label{display:block;font-weight:700;margin-bottom:.5rem}
+.release-share-row{display:flex;flex-wrap:wrap;gap:.6rem}
+.release-share-row input{flex:1 1 11rem;min-width:0;padding:.7rem;border:1px solid var(--line);background:var(--night);border-radius:9px}
+#shareFeedback{color:var(--sunset-light);min-height:1.6em;margin-top:.3rem}
+.press-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(.9rem,2vw,1.5rem)}
+.press-intro h2{font-size:clamp(2.2rem,6vw,4rem)}
+.press-lede{font-weight:700;color:var(--sunset-light);margin:.75rem 0 1.25rem}
+.press-intro .hero-actions{margin-top:1.5rem;flex-wrap:wrap}
+.press-image{padding:.75rem}
+.press-image img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;border-radius:12px}
+.press-image p{margin:.5rem;color:var(--muted);font-size:.9rem}
+.press-panel h2{font-size:clamp(1.4rem,3vw,2rem);margin:0 0 .8rem}
+.press-panel p+p{margin-top:.65rem}
+.press-panel .text-link{color:var(--sunset-light);font-weight:700}
+.press-assets{grid-column:1/-1}
+.press-asset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1.2rem}
+.press-asset{display:flex;flex-direction:column;gap:.6rem;background:var(--night);padding:.75rem;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600}
+.press-asset img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:5px}
+.press-links{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+.press-links a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:720px){.release-detail-card,.press-grid{grid-template-columns:minmax(0,1fr)}.release-detail-art{max-width:420px}.press-asset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.press-asset-grid{grid-template-columns:1fr}}
+@media print{.press-page .site-header,.press-page .site-footer,.press-page .hero-actions{display:none}.press-page{background:white;color:black}.press-page::before{display:none}.press-page h1,.press-page h2,.press-page p,.press-page a{color:black}.press-page .press-grid{display:block}.press-page .press-panel,.press-page .press-image,.press-page .press-intro{background:white;border:1px solid #aaa;margin:1rem 0;break-inside:avoid}.press-page .press-image img{max-width:200px}}

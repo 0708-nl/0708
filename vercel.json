@@ -61,5 +61,15 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/release/:id",
+      "destination": "/api/release?release_id=:id"
+    },
+    {
+      "source": "/release/:id/",
+      "destination": "/api/release?release_id=:id"
+    }
   ]
 }
