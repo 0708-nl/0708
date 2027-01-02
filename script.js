@@ -240,4 +240,9 @@
       })
       .catch((error) => console.warn('Showing the saved releases:', error.message));
   }
+  // The assistant handles its own availability check and never blocks the release pages.
+  const assistantLoader = document.createElement('script');
+  assistantLoader.src = '/assistant.js?v=2';
+  assistantLoader.async = true;
+  document.head.append(assistantLoader);
 })();

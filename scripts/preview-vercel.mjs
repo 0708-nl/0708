@@ -27,6 +27,7 @@ try {
 }
 
 const { GET: allReleases } = await import('../api/releases.mjs');
+const assistant = await import('../api/assistant.mjs');
 
 const mimeTypes = {
   '.css': 'text/css; charset=utf-8',
@@ -67,6 +68,21 @@ createServer(async (req, res) => {
     if (url.pathname === '/api/releases' && req.method === 'GET') {
       await sendWebResponse(await allReleases(), res);
       return;
+    }
+
+    if (url.pathname === '/api/assistant') {
+      if (!['GET', 'POST'].includes(req.method)) {
+        res.setHeader('Allow', 'GET, POST');
+        res.writeHead(405).end('Method not allowed');
+        return;
+      }
+      const requestURL = new URL(req.url, 'http://' + (req.headers.host || 'localhost:' + port));
+      const request = new Request(requestURL, {
+        method: req.method,
+        headers: req.headers,
+        ...(req.method === 'POST' ? { body: req, duplex: 'half' } : {})
+      });
+      return await sendWebResponse(await assistant[req.method](request), res);
     }
 
     const blockedPath = /^(?:\/api(?:\/|$)|\/scripts(?:\/|$)|\/package\.json$|\/vercel\.json$|\/README[^/]*$)/i;
